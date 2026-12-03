@@ -1,6 +1,4 @@
-# Network Layer Quiz — Answers, Explanations & Lesson Material
-
----
+# Network Layer Quiz — Answers and Explanations
 
 ### Question 1
 Sebuah router tersusun atas empat bagian: input port, *switching fabric*, output port, dan routing processor. Bagian yang bertugas **memindahkan paket dari port masuk ke port keluar yang tepat** adalah...
