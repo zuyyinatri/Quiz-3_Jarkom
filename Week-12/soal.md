@@ -154,20 +154,3 @@ Berapa jarak terpendek dari u ke x setelah algoritma konvergen kembali?
 - D. 12
 
 **Explanation:** With v–x = 20, the direct-through-v path u–v–x = 3 + 20 = 23 is no longer best. The alternative u–v–w–x = 3 + 6 + 8 = **17** is shorter. So the new shortest distance from u to x is 17 (before the change it was 12 via v–x = 9).
-
----
-
-## Quick Answer Key
-
-| Q | Answer |
-|---|---|
-| 1 | C — Control plane, network-wide, seconds |
-| 2 | B — Every router knows the full topology and computes its own paths |
-| 3 | D — Bad news travels slowly; routers quote each other's stale routes |
-| 4 | C — Intra-AS, link state, Dijkstra at every router |
-| 5 | A — Policy comes before path length |
-| 6 | A — 5, predecessor x |
-| 7 | A — 6, predecessor w |
-| 8 | C — Undetermined, but at least 4 |
-| 9 | Not available (question line missing from screenshots) |
-| 10 | A — 17 |

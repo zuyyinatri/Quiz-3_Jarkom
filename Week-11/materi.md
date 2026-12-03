@@ -110,18 +110,3 @@ Example: 96 hosts → 98 → 128 → 7 host bits → **/25**.
 2. Remove packets already sent.
 3. Apply the discipline to the remaining queue.
 4. A packet arriving *after* the slot start (e.g. 4.01 vs slot at 4) has to wait for the next slot.
-
----
-
-## Quick Answer Key
-
-| Q | Answer | Q | Answer |
-|---|---|---|---|
-| 1 | D — Switching fabric | 9 | A — /25 |
-| 2 | B — Longest prefix | 10 | A — /27 (32 addresses) |
-| 3 | A — Time To Live | 11 | A — 253 |
-| 4 | B — Output buffer full | 12 | B — 14 hosts |
-| 5 | B — Tunneling | 13 | D — 172.16.0.15 |
-| 6 | D — Interface 1 | 14 | A — 135.122.204.214 |
-| 7 | B — Interface 4 | 15 | C — Packet 6 |
-| 8 | D — Private (RFC 1918) | | |

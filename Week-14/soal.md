@@ -1,7 +1,5 @@
 # Mini Quiz Jarkom 14: Link Layer
 
----
-
 ## Soal 1
 Sebuah adapter hendak mengirim frame agar diterima oleh seluruh perangkat pada LAN yang sama. Alamat MAC tujuan yang dipakai adalah....
 
