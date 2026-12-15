@@ -1,5 +1,7 @@
 # Mini Quiz Jarkom 14: Link Layer
 
+---
+
 ## Soal 1
 Sebuah adapter hendak mengirim frame agar diterima oleh seluruh perangkat pada LAN yang sama. Alamat MAC tujuan yang dipakai adalah....
 
@@ -236,6 +238,9 @@ Perhatikan gambar topologi jaringan (node A: `8B-80-0E-0A-F4-27` / `128.119.154.
 
 Alamat MAC sumber pada titik (3) adalah....
 
+![Topologi LAN A dan B](images/q11-13_topology.png)
+*Gambar: topologi skematik dua subnet yang dihubungkan router (A <-> B). Penomoran titik (1)-(3) diperkirakan dari teks soal; ganti dengan screenshot asli bila perlu.*
+
 * A. DB-AF-28-3E-D6-A9
 * B. 12-0D-C6-DA-FC-1D
 * C. 8B-80-0E-0A-F4-27
@@ -253,6 +258,9 @@ Alamat MAC sumber pada titik (3) adalah....
 Berdasarkan topologi yang sama dengan Soal 11, sebuah datagram IP dikirim dari node B ke node A.
 
 Alamat MAC tujuan pada titik (1) adalah....
+
+![Topologi LAN A dan B](images/q11-13_topology.png)
+*Gambar: topologi skematik dua subnet yang dihubungkan router (A <-> B). Penomoran titik (1)-(3) diperkirakan dari teks soal; ganti dengan screenshot asli bila perlu.*
 
 * **A. 8B-80-0E-0A-F4-27**
 * B. D1-DC-0E-1B-97-3D
@@ -272,6 +280,9 @@ Berdasarkan topologi yang sama dengan Soal 11, sebuah datagram IP dikirim dari n
 
 Alamat IP sumber pada titik (1) adalah....
 
+![Topologi LAN A dan B](images/q11-13_topology.png)
+*Gambar: topologi skematik dua subnet yang dihubungkan router (A <-> B). Penomoran titik (1)-(3) diperkirakan dari teks soal; ganti dengan screenshot asli bila perlu.*
+
 * A. 128.119.154.214
 * **B. 128.119.236.216**
 * C. 128.119.154.34
@@ -288,6 +299,15 @@ Alamat IP sumber pada titik (1) adalah....
 ## Soal 14
 Sebuah LAN terdiri atas sepuluh komputer yang dihubungkan dua switch Ethernet swa-belajar (*self-learning*). Nomor merah pada gambar adalah nomor antarmuka switch. Pada $t = 0$ kedua tabel switch masih kosong. Pada $t = 1$ node K mengirim ke node L, dan L langsung membalas.
 
+Topologi (nomor = nomor antarmuka switch):
+
+![Topologi switch Soal 15](images/q14_switch-topology.png)
+
+| Switch | Antarmuka → node |
+|---|---|
+| Kiri | 8 → switch kanan, 10 → G, 11 → H, 12 → I, 13 → J, 14 → K, 15 → L |
+| Kanan | 7 → switch kiri, 1 → A, 2 → B, 3 → C, 4 → D, 5 → E, 6 → F |
+
 Entri apa yang dipelajari switch sebelah kiri dari frame yang dikirim K?
 
 * A. K pada antarmuka 15
@@ -299,7 +319,9 @@ Entri apa yang dipelajari switch sebelah kiri dari frame yang dikirim K?
 
 **Penjelasan:**
 * Node K terhubung langsung ke **antarmuka 14** pada *switch* sebelah kiri.
-* Sesuai prinsip *self-learning*, *switch* mencatat alamat MAC sumber (**K**) beserta antarmuka tempat frame tersebut masuk (**14**).
+* Sesuai prinsip *self-learning*, *switch* mencatat **alamat MAC sumber** (**K**) beserta antarmuka tempat frame tersebut masuk (**14**). Switch hanya belajar dari alamat **sumber**, bukan tujuan.
+* Karena L belum ada di tabel, switch meneruskan (*flooding*) frame ke semua antarmuka lain. Entri **L pada antarmuka 15** baru dipelajari saat L membalas (opsi C salah untuk frame dari K).
+
 
 ---
 
@@ -328,6 +350,9 @@ Sebuah LAN terdiri atas sepuluh komputer yang dihubungkan dua switch Ethernet sw
 * `J` | interface 7 | TTL 8
 
 Pada $t = 8$, dua node manakah yang saling berkomunikasi?
+
+![Topologi switch Soal 15](images/q14_switch-topology.png)
+*Gambar: topologi yang disusun dari isi kedua tabel switch (switch kiri: G, H, I, J; switch kanan: A-F).*
 
 * A. I dan A
 * B. H dan E

@@ -1,5 +1,7 @@
 # Week 12 Lesson Material — Routing Algorithms (Network Layer Control Plane)
 
+---
+
 ## 1. Data plane vs control plane (Q1)
 
 | | Data plane | Control plane |
@@ -53,6 +55,12 @@ Notation: D(v) = current least cost from source u to v; p(v) = predecessor of v 
 Complexity: O(n²) simply, O(n log n) with a heap.
 
 ### 3.3 Worked example (Q6/Q7)
+
+![Graf Dijkstra](images/q06-07_dijkstra-graph.png)
+*Gambar: graf contoh Dijkstra (sumber u).*
+
+![Pohon jalur terpendek](images/q06-07_dijkstra-solution-tree.png)
+*Gambar: jalur terpendek dari u ditandai merah (ke v dan y).*
 Graph: u–w 4, u–v 8, u–x 2, v–w 9, v–x 3, w–x 7, w–y 2, w–z 1, x–y 8, y–z 7. Source = u.
 
 | Step | N′ | D(v),p | D(w),p | D(x),p | D(y),p | D(z),p |
@@ -69,6 +77,9 @@ Result: u→x = 2, u→w = 4, u→v = **5 (pred x)**, u→z = 5 (pred w), u→y 
 **Reading the answer:** the *predecessor* of a node is the node just before it on its least-cost path.
 
 ### 3.4 Reasoning backwards from a result table (Q8)
+
+![Graf dengan biaya X dan Y](images/q08_dijkstra-unknown-costs.png)
+*Gambar: soal dengan biaya tautan X dan Y yang belum diketahui.*
 Given a finished table you can bound unknown link costs:
 - If the table says the shortest distance to X is 4 via W, then the **direct link** u–x must cost **≥ 4**. If it were smaller, it would have been chosen.
 - Equal cost (a tie) is allowed; with a tie, either predecessor may be recorded.
@@ -98,6 +109,12 @@ d_x(y) = min over all neighbours v of { c(x,v) + d_v(y) }
 - Characteristics: **iterative, asynchronous, distributed**. Each node only talks to direct neighbours.
 
 ### 4.3 Worked example (Q9/Q10 network)
+
+![Graf distance vector](images/q09_distance-vector-graph.png)
+*Gambar: jaringan contoh distance vector.*
+
+![Setelah perubahan biaya](images/q10_distance-vector-vx-20.png)
+*Gambar: setelah biaya v-x menjadi 20.*
 Links: u–v 3, v–w 6, v–x 9, w–x 8, x–y 3.
 
 Converged distances (before any link change):
@@ -109,6 +126,22 @@ Converged distances (before any link change):
 | w | 9 | 6 | 0 | 8 | 11 |
 | x | 12 | 9 | 8 | 0 | 3 |
 | y | 15 | 12 | 11 | 3 | 0 |
+
+**Worked example (Q9): distance vector of u after convergence**
+
+Apply the Bellman-Ford equation d_u(y) = min over neighbours v of { c(u,v) + d_v(y) }. Router u has only one neighbour, v (c(u,v) = 3), so:
+
+| Destination | Calculation | d_u |
+|---|---|---|
+| u | 0 | 0 |
+| v | c(u,v) + d_v(v) = 3 + 0 | 3 |
+| w | 3 + d_v(w) = 3 + 6 | 9 |
+| x | 3 + d_v(x) = 3 + 9 | 12 |
+| y | 3 + d_v(y) = 3 + 12 | 15 |
+
+Here d_v(x) = 9 comes from v's own vector, which is min(v–x = 9, v–w–x = 6 + 8 = 14) = 9.
+
+**Answer: (0, 3, 9, 12, 15).** Tip: when a router has a single neighbour, its vector is that neighbour's vector plus the link cost, except for the router itself (0).
 
 **Link-cost change (Q10):** v–x goes from 9 to 20.
 - u→x via v directly: 3 + 20 = 23.

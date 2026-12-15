@@ -1,4 +1,6 @@
-# Routing Algorithms (Control Plane): Questions, Answers & Explanations
+# Week 12 Quiz — Routing Algorithms (Control Plane): Questions, Answers & Explanations
+
+---
 
 ## Question 1
 Pada lapisan jaringan, penyusunan isi tabel forwarding yang dipakai setiap router merupakan tugas...
@@ -67,6 +69,9 @@ Link costs: u–w 4, u–v 8, u–x 2, v–w 9, v–x 3, w–x 7, w–y 2, w–z
 
 Berapa jarak terpendek dari u ke **node v**, dan apa node pendahulunya?
 
+![Graf Dijkstra](images/q06-07_dijkstra-graph.png)
+*Gambar: graf enam node untuk Soal 6 dan 7 (sumber: u).*
+
 - **A. 5, dengan pendahulu x** ✅
 - B. 13, dengan pendahulu w
 - C. 5, dengan pendahulu u
@@ -78,6 +83,9 @@ Berapa jarak terpendek dari u ke **node v**, dan apa node pendahulunya?
 
 ## Question 7
 (Same figure as Q6.) Berapa jarak terpendek dari u ke **node y**, dan apa node pendahulunya?
+
+![Graf Dijkstra](images/q06-07_dijkstra-graph.png)
+*Gambar: graf enam node untuk Soal 6 dan 7 (sumber: u).*
 
 - **A. 6, dengan pendahulu w** ✅
 - B. 6, dengan pendahulu x
@@ -115,6 +123,9 @@ Known link costs: u–w 1, v–w 2, v–x 3, w–x 3, w–y 1, w–z 7, x–y 6,
 
 Berapa biaya tautan **X**?
 
+![Graf dengan biaya X dan Y](images/q08_dijkstra-unknown-costs.png)
+*Gambar: biaya tautan u-x = X dan u-v = Y belum diketahui.*
+
 - A. Tidak dapat ditentukan, dan tabel tidak memberi batas apa pun bagi nilainya
 - B. Tepat 4, karena jarak terpendek ke X pada tabel bernilai 4
 - **C. Tidak dapat ditentukan, tetapi pasti tidak kurang dari 4** ✅
@@ -127,19 +138,29 @@ Berapa biaya tautan **X**?
 ## Question 9
 Perhatikan jaringan berikut beserta biaya setiap tautannya. Seluruh router menjalankan algoritma **distance vector (Bellman-Ford)** dan saling bertukar vektor jarak sampai konvergen.
 
+![Graf distance vector](images/q09_distance-vector-graph.png)
+*Gambar: jaringan untuk Soal 9 dan 10 (u-v 3, v-w 6, v-x 9, w-x 8, x-y 3).*
+
 Link costs: u–v 3, v–w 6, v–x 9, w–x 8, x–y 3.
 
-> ⚠️ **The actual question line and answer options of Q9 are not in the screenshots** (only the figure and the first sentence were captured). No answer is given here. If you send a screenshot of the bottom of Q9, I can add it.
+Setelah algoritma konvergen, berapakah vektor jarak dari router u ke seluruh router, ditulis berurutan sebagai u, v, w, x, y?
 
-Converged distance vectors for this network (useful to answer most questions of this type):
+- **A. 0, 3, 9, 12, 15** ✅
+- B. 0, 3, 20, 12, 15
+- C. 0, 3, 9, 12, 18
+- D. 0, 3, 9, 17, 20
 
-| From \ To | u | v | w | x | y |
-|---|---|---|---|---|---|
-| u | 0 | 3 | 9 | 12 | 15 |
-| v | 3 | 0 | 6 | 9 | 12 |
-| w | 9 | 6 | 0 | 8 | 11 |
-| x | 12 | 9 | 8 | 0 | 3 |
-| y | 15 | 12 | 11 | 3 | 0 |
+**Explanation:** u has only one neighbour, v (cost 3), so every route from u goes through v. After convergence, each entry is the least-cost path:
+
+| To | Best path | Cost |
+|---|---|---|
+| u | itself | 0 |
+| v | u–v | 3 |
+| w | u–v–w | 3 + 6 = **9** |
+| x | u–v–x = 3 + 9 = **12**; u–v–w–x = 3 + 6 + 8 = 17 | **12** |
+| y | u–v–x–y | 12 + 3 = **15** |
+
+So the distance vector of u is **(0, 3, 9, 12, 15)**. Option B is wrong because w is reached at cost 9, not 20. Option C is wrong because y costs 12 + 3 = 15, not 18. Option D is wrong because it uses the longer path to x (17) instead of the direct v–x link (12).
 
 ---
 
@@ -148,9 +169,29 @@ Converged distance vectors for this network (useful to answer most questions of 
 
 Berapa jarak terpendek dari u ke x setelah algoritma konvergen kembali?
 
+![Graf setelah v-x = 20](images/q10_distance-vector-vx-20.png)
+*Gambar: jaringan yang sama setelah biaya v-x berubah dari 9 menjadi 20.*
+
 - **A. 17** ✅
 - B. 23
 - C. 20
 - D. 12
 
 **Explanation:** With v–x = 20, the direct-through-v path u–v–x = 3 + 20 = 23 is no longer best. The alternative u–v–w–x = 3 + 6 + 8 = **17** is shorter. So the new shortest distance from u to x is 17 (before the change it was 12 via v–x = 9).
+
+---
+
+## Quick Answer Key
+
+| Q | Answer |
+|---|---|
+| 1 | C — Control plane, network-wide, seconds |
+| 2 | B — Every router knows the full topology and computes its own paths |
+| 3 | D — Bad news travels slowly; routers quote each other's stale routes |
+| 4 | C — Intra-AS, link state, Dijkstra at every router |
+| 5 | A — Policy comes before path length |
+| 6 | A — 5, predecessor x |
+| 7 | A — 6, predecessor w |
+| 8 | C — Undetermined, but at least 4 |
+| 9 | A — (0, 3, 9, 12, 15) |
+| 10 | A — 17 |

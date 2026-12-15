@@ -1,4 +1,6 @@
-# Link Layer
+# Lesson Material — Link Layer (Mini Quiz Jarkom 14)
+
+---
 
 ## 1. Link layer basics
 
@@ -44,6 +46,9 @@ ARP is **plug-and-play**: tables are built automatically, no administrator neede
 ---
 
 ## 4. Frame addressing across routers (Q11, Q12, Q13)
+
+![Topologi LAN A dan B](images/q11-13_topology.png)
+*Gambar: topologi skematik untuk contoh pengalamatan frame B -> A.*
 
 The key rule:
 
@@ -207,6 +212,9 @@ Node K sends to L at t = 1, with both tables empty.
 > A switch only learns the **source** address of a frame, using the interface the frame **came in on**, never the destination.
 
 ### 7.5 Reading switch tables with TTL (Q15)
+
+![Topologi switch](images/q15_switch-topology.png)
+*Gambar: topologi dua switch yang disusun dari tabel pada Soal 15.*
 - Each entry's **TTL value = the time t when that entry was last created/refreshed**, i.e. the last time that host **sent** a frame that the switch saw.
 - If two nodes communicate at time t and each replies immediately, **both are sources at t**, so both entries show TTL = t in every switch the frames pass through.
 

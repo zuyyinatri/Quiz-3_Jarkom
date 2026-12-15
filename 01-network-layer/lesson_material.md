@@ -1,4 +1,6 @@
-# Network Layer - Lesson Material
+# Network Layer — Lesson Material
+
+---
 
 ### 2.1 Router architecture (Q1, Q4)
 
@@ -33,6 +35,9 @@
   - `10111000` → matches `10` and `101` → longest = `101` → interface 4
 
 ### 2.4 Subnetting & CIDR (Q9–Q13)
+
+![Subnets A, B, C](images/q08-10_subnets-ABC.png)
+*Gambar: contoh soal subnetting (Q8-Q10), 192.168.218.0/24 dengan tiga subnet.*
 
 **Basics**
 - CIDR notation `a.b.c.d/x`: `x` network bits, `32 − x` host bits.
@@ -74,6 +79,9 @@ Example: 96 hosts → 98 → 128 → 7 host bits → **/25**.
 
 ### 2.6 NAT — Network Address Translation (Q14)
 
+![Topologi NAT](images/q14_nat.png)
+*Gambar: alur NAT langkah 1-4.*
+
 - Lets many hosts with private addresses share **one public IP**.
 - For **outgoing** datagrams: replace (private source IP, source port) with (NAT public IP, new port) and store the mapping in the **NAT translation table**.
 - For **incoming** datagrams: look up the destination (public IP, port) in the table and replace it with the original (private IP, port).
@@ -97,6 +105,9 @@ Example: 96 hosts → 98 → 128 → 7 host bits → **/25**.
 - NAT is *not* a tunneling method; it translates addresses, it doesn't carry one protocol inside another.
 
 ### 2.8 Packet scheduling (Q15)
+
+![Priority scheduling](images/q15_priority-scheduling.png)
+*Gambar: arrivals dan departures pada disiplin Priority.*
 
 | Discipline | Rule |
 |---|---|

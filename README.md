@@ -1,2 +1,1 @@
-# Quiz-3_Jarkom
-Materi dan soal latihan
+# Jarkom — Quiz & Lesson Material Quiz 3

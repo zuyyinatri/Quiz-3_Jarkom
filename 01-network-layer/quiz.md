@@ -1,4 +1,8 @@
-# Network Layer Quiz — Answers and Explanations
+# Network Layer Quiz — Questions, Answers & Explanations
+
+---
+
+## Questions, Correct Answers & Explanations
 
 ### Question 1
 Sebuah router tersusun atas empat bagian: input port, *switching fabric*, output port, dan routing processor. Bagian yang bertugas **memindahkan paket dari port masuk ke port keluar yang tepat** adalah...
@@ -99,6 +103,9 @@ Same forwarding table as Question 6. Sebuah datagram tiba di router dengan alama
 (Figure: router with subnets A = 20 hosts, B = 38 hosts, C = 96 hosts, sharing `192.168.218.0/24`.)
 Ruang alamat yang dipakai jaringan tersebut tergolong...
 
+![Subnets A, B, C pada 192.168.218.0/24](images/q08-10_subnets-ABC.png)
+*Gambar: router dengan subnet A (20 host), B (38 host), C (96 host) yang berbagi 192.168.218.0/24 (digambar ulang dari soal).*
+
 - A. Alamat publik yang dialokasikan oleh RIR
 - B. Alamat multicast
 - C. Alamat link-local
@@ -111,6 +118,9 @@ Ruang alamat yang dipakai jaringan tersebut tergolong...
 ### Question 9
 (Same figure.) Prefiks paling hemat yang masih mencukupi kebutuhan **subnet C** adalah...
 
+![Subnets A, B, C pada 192.168.218.0/24](images/q08-10_subnets-ABC.png)
+*Gambar: router dengan subnet A (20 host), B (38 host), C (96 host) yang berbagi 192.168.218.0/24 (digambar ulang dari soal).*
+
 - **A. /25** ✅
 - B. /27
 - C. /24
@@ -122,6 +132,9 @@ Ruang alamat yang dipakai jaringan tersebut tergolong...
 
 ### Question 10
 (Same figure.) Setelah ketiga subnet dialokasikan, blok kosong bersambung terbesar yang masih tersisa berukuran...
+
+![Subnets A, B, C pada 192.168.218.0/24](images/q08-10_subnets-ABC.png)
+*Gambar: router dengan subnet A (20 host), B (38 host), C (96 host) yang berbagi 192.168.218.0/24 (digambar ulang dari soal).*
 
 - **A. /27, yaitu 32 alamat** ✅
 - B. /28, yaitu 16 alamat
@@ -143,6 +156,9 @@ Total used = 128 + 64 + 32 = 224 of 256. Remaining = 256 − 224 = **32 addresse
 ### Question 11
 Budi memiliki jaringan rumah dengan subnet mask **255.255.255.0**. Routernya beralamat 192.168.1.1, dan ia hendak memberi alamat kepada laptop, ponsel, serta pencetak. Berapa banyak alamat pada jaringan Budi yang dapat diberikan kepada perangkat?
 
+![Jaringan rumah Budi](images/q11_home-network.png)
+*Gambar: router 192.168.1.1 dengan laptop, ponsel, pencetak; subnet mask 255.255.255.0.*
+
 - **A. 253 alamat** ✅
 - B. 255 alamat
 - C. 256 alamat
@@ -156,6 +172,9 @@ Budi memiliki jaringan rumah dengan subnet mask **255.255.255.0**. Routernya ber
 ### Question 12
 Siti menata jaringan kantor kecil dengan jaringan 172.16.0.0/16 dan ingin memberi satu subnet terpisah bagi setiap departemen. Departemen HR memperoleh subnet pertama dengan subnet mask 255.255.255.240 (/28). Berapa banyak host yang dapat terhubung pada subnet HR tersebut?
 
+![Subnet HR](images/q12-13_hr-subnet.png)
+*Gambar: subnet HR 172.16.0.0 mask 255.255.255.240 di dalam 172.16.0.0/16.*
+
 - A. 30 host
 - **B. 14 host** ✅
 - C. 16 host
@@ -168,6 +187,9 @@ Siti menata jaringan kantor kecil dengan jaringan 172.16.0.0/16 dan ingin member
 ### Question 13
 Subnet HR starts at `172.16.0.0` with mask `255.255.255.240`. Alamat broadcast subnet HR tersebut adalah...
 
+![Subnet HR](images/q12-13_hr-subnet.png)
+*Gambar: subnet HR 172.16.0.0 mask 255.255.255.240 di dalam 172.16.0.0/16.*
+
 - A. 172.16.0.14
 - B. 172.16.0.255
 - C. 172.16.0.16
@@ -179,6 +201,9 @@ Subnet HR starts at `172.16.0.0` with mask `255.255.255.240`. Alamat broadcast s
 
 ### Question 14
 Tiga host beralamat privat 10.0.1.11, 10.0.1.17, dan 10.0.1.23 berada di belakang sebuah router NAT. Antarmuka router di sisi LAN beralamat 10.0.1.28, sedangkan di sisi Internet beralamat 135.122.204.214. Host **10.0.1.11** mengirim datagram ke host **128.119.165.184** dengan port sumber 3413 dan port tujuan 80 (langkah 1). Setelah datagram tersebut melewati router NAT dan berada di sisi Internet (langkah 2), alamat IP sumbernya adalah...
+
+![Topologi NAT](images/q14_nat.png)
+*Gambar: alur datagram melalui router NAT (langkah 1-4). Kotak S/D pada soal kosong; di sini diisi dengan nilai jawabannya.*
 
 - **A. 135.122.204.214** ✅
 - B. 128.119.165.184
@@ -197,6 +222,9 @@ Classes: 1: 2 · 2: 2 · 3: 2 · 4: 2 · 5: 2 · 6: 1 · 7: 2 · 8: 2
 
 Dengan disiplin **Priority** (kelas 1 berprioritas lebih tinggi daripada kelas 2), paket manakah yang dikirim pada slot yang dimulai pada detik ke-5?
 
+![Priority scheduling](images/q15_priority-scheduling.png)
+*Gambar: kedatangan 8 paket (atas) dan urutan pengiriman dengan disiplin Priority (bawah).*
+
 - A. Paket 5
 - B. Paket 4
 - **C. Paket 6** ✅
@@ -214,3 +242,18 @@ Dengan disiplin **Priority** (kelas 1 berprioritas lebih tinggi daripada kelas 2
 | t = 5 | 5, 6, (7 arrives at 5.12, too late) | **6** (class 1 beats class 2) |
 
 At t = 5, packet 6 is in the queue and has the highest priority, so it is sent even though packet 5 waited longer.
+
+---
+
+## Quick Answer Key
+
+| Q | Answer | Q | Answer |
+|---|---|---|---|
+| 1 | D — Switching fabric | 9 | A — /25 |
+| 2 | B — Longest prefix | 10 | A — /27 (32 addresses) |
+| 3 | A — Time To Live | 11 | A — 253 |
+| 4 | B — Output buffer full | 12 | B — 14 hosts |
+| 5 | B — Tunneling | 13 | D — 172.16.0.15 |
+| 6 | D — Interface 1 | 14 | A — 135.122.204.214 |
+| 7 | B — Interface 4 | 15 | C — Packet 6 |
+| 8 | D — Private (RFC 1918) | | |
